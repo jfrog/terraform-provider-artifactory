@@ -1,3 +1,9 @@
+### 12.11.15 (Dec 10, 2026).
+
+FEATURES:
+
+* **New Resource:** `artifactory_virtual_huggingfaceml_repository`
+
 ### 12.11.14 (Aug 31, 2026).
 
 FEATURES:
