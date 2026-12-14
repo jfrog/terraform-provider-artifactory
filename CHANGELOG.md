@@ -1,8 +1,16 @@
-### 12.11.14 (Aug 25, 2026).
+### Unreleased
+
+FEATURES:
+
+* datasource/artifactory_remote_gems_repository: Register the documented remote Gems repository data source and add matching acceptance coverage. Issue: [#1387](https://github.com/jfrog/terraform-provider-artifactory/issues/1387).
+
+### 12.11.14 (Aug 31, 2026).
 
 FEATURES:
 
 * resource/artifactory_remote_*_repository: Add `enable_token_authentication` to the common remote repository schema so every package type can authenticate to the remote with a Bearer token via `password` (username may be empty). Previously this attribute was only available on Docker, OCI, Helm OCI, and AI Editor Extensions remotes. Default is `false` for most package types; OCI, Helm OCI, and Hugging Face remotes default to `true`.
+
+* resource/artifactory_virtual_*_repository: Add `hide_unauthorized_resources` attribute mapping to Artifactory's `hideUnauthorizedResources` setting, so virtual repositories can return 404 instead of 403 for unauthorized resource access. Issue: [#1279](https://github.com/jfrog/terraform-provider-artifactory/issues/1279)
 
 ### 12.11.13 (Aug 24, 2026).
 
@@ -93,7 +101,6 @@ IMPROVEMENTS:
 
 BUG FIXES:
 
-* datasource/artifactory_remote_gems_repository: Register the documented remote Gems repository data source and add matching acceptance coverage. Issue: [#1387](https://github.com/jfrog/terraform-provider-artifactory/issues/1387).
 * resource/artifactory_\*\_repository: Use `types.String` to support "unknown" `project_environments` elements during `terraform plan`. This fixes a `Value Conversion Error` when `project_environments` contains values from other resources (e.g., `project_environment` resource IDs). Issue: [#1251](https://github.com/jfrog/terraform-provider-artifactory/issues/1251). PR: [#1252](https://github.com/jfrog/terraform-provider-artifactory/pull/1252)
 
 IMPROVEMENTS:
