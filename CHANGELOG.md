@@ -1,3 +1,9 @@
+### Unreleased
+
+BUG FIXES:
+
+* resource/artifactory_artifact_webhook, resource/artifactory_artifact_property_webhook, resource/artifactory_docker_webhook, resource/artifactory_artifact_custom_webhook, resource/artifactory_artifact_property_custom_webhook, resource/artifactory_docker_custom_webhook: Treat missing `anyFederated` API fields as `false` during read to avoid panics when importing older webhooks. Issue: [#1412](https://github.com/jfrog/terraform-provider-artifactory/issues/1412)
+
 ### 12.11.14 (Aug 31, 2026).
 
 FEATURES:
