@@ -1,3 +1,17 @@
+### Unreleased
+
+BUG FIXES:
+
+* resource/artifactory_artifact_webhook, resource/artifactory_artifact_property_webhook, resource/artifactory_docker_webhook, resource/artifactory_artifact_custom_webhook, resource/artifactory_artifact_property_custom_webhook, resource/artifactory_docker_custom_webhook: Treat missing `anyFederated` API fields as `false` during read to avoid panics when importing older webhooks. Issue: [#1412](https://github.com/jfrog/terraform-provider-artifactory/issues/1412)
+
+### 12.11.14 (Aug 31, 2026).
+
+FEATURES:
+
+* resource/artifactory_remote_*_repository: Add `enable_token_authentication` to the common remote repository schema so every package type can authenticate to the remote with a Bearer token via `password` (username may be empty). Previously this attribute was only available on Docker, OCI, Helm OCI, and AI Editor Extensions remotes. Default is `false` for most package types; OCI, Helm OCI, and Hugging Face remotes default to `true`.
+
+* resource/artifactory_virtual_*_repository: Add `hide_unauthorized_resources` attribute mapping to Artifactory's `hideUnauthorizedResources` setting, so virtual repositories can return 404 instead of 403 for unauthorized resource access. Issue: [#1279](https://github.com/jfrog/terraform-provider-artifactory/issues/1279)
+
 ### 12.11.13 (Aug 24, 2026).
 
 FEATURES:
@@ -78,10 +92,6 @@ IMPROVEMENTS:
 * resource/artifactory_remote_ansible_repository: Change default value of `bypass_head_requests` from `false` to `true`. The `galaxy.ansible.com` registry rejects HEAD requests, so this attribute must be `true` for the remote repository to function correctly. This aligns the provider default with the Artifactory server behavior, which automatically sets this to `true` for Ansible repositories. PR: [#1422](https://github.com/jfrog/terraform-provider-artifactory/pull/1422)
 
 ### 12.11.6 (Jun 9, 2026). Tested on Artifactory 7.146.15 with Terraform 1.15.5 and OpenTofu 1.12.1
-
-BUG FIXES:
-
-* resource/artifactory_artifact_webhook, resource/artifactory_artifact_property_webhook, resource/artifactory_docker_webhook, resource/artifactory_artifact_custom_webhook, resource/artifactory_artifact_property_custom_webhook, resource/artifactory_docker_custom_webhook: Treat missing `anyFederated` API fields as `false` during read to avoid panics when importing older webhooks. Issue: [#1412](https://github.com/jfrog/terraform-provider-artifactory/issues/1412)
 
 IMPROVEMENTS:
 
