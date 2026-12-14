@@ -1,3 +1,9 @@
+### Unreleased
+
+FEATURES:
+
+* datasource/artifactory_remote_gems_repository: Register the documented remote Gems repository data source and add matching acceptance coverage. Issue: [#1387](https://github.com/jfrog/terraform-provider-artifactory/issues/1387).
+
 ### 12.11.14 (Aug 31, 2026).
 
 FEATURES:
