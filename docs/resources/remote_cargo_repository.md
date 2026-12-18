@@ -16,6 +16,8 @@ resource "artifactory_remote_cargo_repository" "my-remote-cargo" {
   enable_sparse_index = true
   url                 = "https://index.crates.io/"
   git_registry_url    = "https://index.crates.io/"
+  curated             = true
+  pass_through        = false
 }
 ```
 ## Note
@@ -35,6 +37,8 @@ The following arguments are supported, along with the [common list of arguments 
 * `anonymous_access` - (Required) Cargo client does not send credentials when performing download and search for crates. Enable this to allow anonymous access to these resources (only), note that this will override the security anonymous access option. Default value is `false`.
 * `enable_sparse_index` - (Optional) Enable internal index support based on Cargo sparse index specifications, instead of the default git index. Default value is `false`.
 * `git_registry_url` - (Optional) This is the index url, expected to be a git repository. Default value is `https://index.crates.io/`.
+* `curated` - (Optional, Default: `false`) Enable JFrog Curation protection for this repository.
+* `pass_through` - (Optional, Default: `false`) Allow artifacts to pass through the Curation audit process.
 
 
 ## Import

@@ -45,6 +45,7 @@ type remoteCargoResource struct {
 
 type remoteCargoResourceModel struct {
 	RemoteResourceModel
+	CurationResourceModel
 	GitRegistryURL    types.String `tfsdk:"git_registry_url"`
 	AnonymousAccess   types.Bool   `tfsdk:"anonymous_access"`
 	EnableSparseIndex types.Bool   `tfsdk:"enable_sparse_index"`
@@ -94,7 +95,11 @@ func (r remoteCargoResourceModel) ToAPIModel(ctx context.Context, packageType st
 	}
 
 	return RemoteCargoAPIModel{
-		RemoteAPIModel:    remoteAPIModel,
+		RemoteAPIModel: remoteAPIModel,
+		CurationAPIModel: CurationAPIModel{
+			Curated:     r.Curated.ValueBool(),
+			PassThrough: r.PassThrough.ValueBool(),
+		},
 		GitRegistryURL:    r.GitRegistryURL.ValueString(),
 		AnonymousAccess:   r.AnonymousAccess.ValueBool(),
 		EnableSparseIndex: r.EnableSparseIndex.ValueBool(),
@@ -109,6 +114,8 @@ func (r *remoteCargoResourceModel) FromAPIModel(ctx context.Context, apiModel in
 	r.RemoteResourceModel.FromAPIModel(ctx, model.RemoteAPIModel)
 
 	r.RepoLayoutRef = types.StringValue(model.RepoLayoutRef)
+	r.Curated = types.BoolValue(model.CurationAPIModel.Curated)
+	r.PassThrough = types.BoolValue(model.CurationAPIModel.PassThrough)
 	r.GitRegistryURL = types.StringValue(model.GitRegistryURL)
 	r.AnonymousAccess = types.BoolValue(model.AnonymousAccess)
 	r.EnableSparseIndex = types.BoolValue(model.EnableSparseIndex)
@@ -118,6 +125,7 @@ func (r *remoteCargoResourceModel) FromAPIModel(ctx context.Context, apiModel in
 
 type RemoteCargoAPIModel struct {
 	RemoteAPIModel
+	CurationAPIModel
 	GitRegistryURL    string `json:"gitRegistryUrl"`
 	AnonymousAccess   bool   `json:"cargoAnonymousAccess"`
 	EnableSparseIndex bool   `json:"cargoInternalIndex"`
@@ -127,6 +135,7 @@ func (r *remoteCargoResource) Schema(ctx context.Context, req resource.SchemaReq
 	remoteCargoAttributes := lo.Assign(
 		RemoteAttributes,
 		repository.RepoLayoutRefAttribute(Rclass, r.PackageType),
+		CurationAttributes,
 		map[string]schema.Attribute{
 			"git_registry_url": schema.StringAttribute{
 				Optional:            true,

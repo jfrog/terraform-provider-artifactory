@@ -26,6 +26,7 @@ import (
 
 type CargoRemoteRepo struct {
 	remote.RepositoryRemoteBaseParams
+	remote.RepositoryCurationParams
 	RegistryUrl       string `hcl:"git_registry_url" json:"gitRegistryUrl"`
 	AnonymousAccess   bool   `json:"cargoAnonymousAccess"`
 	EnableSparseIndex bool   `json:"cargoInternalIndex"`
@@ -33,6 +34,7 @@ type CargoRemoteRepo struct {
 
 var cargoSchema = lo.Assign(
 	remote.BaseSchema,
+	remote.CurationRemoteRepoSchema,
 	map[string]*schema.Schema{
 		"git_registry_url": {
 			Type:         schema.TypeString,

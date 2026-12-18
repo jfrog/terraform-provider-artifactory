@@ -27,9 +27,12 @@ import (
 
 func TestAccRemoteCargoRepository(t *testing.T) {
 	_, testCase := mkNewRemoteTestCase(repository.CargoPackageType, t, map[string]interface{}{
-		"git_registry_url":            "https://github.com/rust-lang/foo.index",
+		"url":                         "https://crates.io/",
+		"git_registry_url":            "https://index.crates.io/",
 		"anonymous_access":            true,
 		"enable_sparse_index":         true,
+		"curated":                     true,
+		"pass_through":                true,
 		"priority_resolution":         false,
 		"missed_cache_period_seconds": 1800, // https://github.com/jfrog/terraform-provider-artifactory/issues/225
 	})
