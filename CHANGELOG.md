@@ -1,3 +1,9 @@
+### 12.11.15 (Unreleased)
+
+FEATURES:
+
+* resource/artifactory_remote_cargo_repository: Add `curated` and `pass_through` to configure JFrog Curation for remote Cargo repositories. The corresponding data source exposes both settings.
+
 ### 12.11.14 (Aug 31, 2026).
 
 FEATURES:

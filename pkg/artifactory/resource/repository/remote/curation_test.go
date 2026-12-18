@@ -26,6 +26,7 @@ import (
 )
 
 var curationPackageTypes = []string{
+	repository.CargoPackageType,
 	repository.CondaPackageType,
 	repository.ConanPackageType,
 	repository.DebianPackageType,
@@ -50,7 +51,14 @@ func TestAccRemoteRepository_with_curated(t *testing.T) {
 				resource "artifactory_remote_{{ .package_type }}_repository" "{{ .name }}" {
 					key                     		= "{{ .name }}"
 					description 					= "This is a test"
-					url                     		= "https://tempurl.org/"
+					{{ if eq .package_type "cargo" -}}
+					url                             = "https://index.crates.io/"
+					git_registry_url                = "https://index.crates.io/"
+					enable_sparse_index             = true
+					anonymous_access                = true
+					{{ else -}}
+					url                             = "https://tempurl.org/"
+					{{ end -}}
 					repo_layout_ref         		= "simple-default"
 					curated                         = true
 					pass_through                    = false
@@ -65,6 +73,7 @@ func TestAccRemoteRepository_with_curated(t *testing.T) {
 			config := util.ExecuteTemplate("TestAccRemoteRepository_with_curated", temp, testData)
 
 			resource.Test(t, resource.TestCase{
+				PreCheck:                 func() { acctest.PreCheck(t) },
 				ProtoV6ProviderFactories: acctest.ProtoV6ProviderFactories,
 				CheckDestroy:             acctest.VerifyDeleted(t, fqrn, "key", acctest.CheckRepo),
 				Steps: []resource.TestStep{

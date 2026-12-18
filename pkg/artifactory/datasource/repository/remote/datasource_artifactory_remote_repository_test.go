@@ -148,39 +148,52 @@ func TestAccDataSourceRemoteBowerRepository(t *testing.T) {
 
 func TestAccDataSourceRemoteCargoRepository(t *testing.T) {
 	_, fqrn, name := testutil.MkNames("cargo-remote", "data.artifactory_remote_cargo_repository")
-	params := map[string]interface{}{
-		"name": name,
-	}
-	config := util.ExecuteTemplate(
-		"TestAccDataSourceRemoteCargoRepository",
-		`resource "artifactory_remote_cargo_repository" "{{ .name }}" {
+	const template = `resource "artifactory_remote_cargo_repository" "{{ .name }}" {
 		    key                 = "{{ .name }}"
-		    url                 = "http://tempurl.org"
-		    git_registry_url    = "http://tempurl.org"
+		    url                 = "https://index.crates.io/"
+		    git_registry_url    = "https://index.crates.io/"
 		    anonymous_access    = true
 		    enable_sparse_index = true
+		    {{ if .withCuration -}}
+		    curated             = true
+		    pass_through        = true
+		    {{ end -}}
 		}
 
 		data "artifactory_remote_cargo_repository" "{{ .name }}" {
 		    key = artifactory_remote_cargo_repository.{{ .name }}.key
-		}`,
-		params,
-	)
+		}`
+	config := func(withCuration bool) string {
+		return util.ExecuteTemplate(t.Name(), template, map[string]interface{}{
+			"name":         name,
+			"withCuration": withCuration,
+		})
+	}
 
 	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { acctest.PreCheck(t) },
 		ProtoV6ProviderFactories: acctest.ProtoV6MuxProviderFactories,
 		CheckDestroy:             acctest.VerifyDeleted(t, fqrn, "key", acctest.CheckRepo),
 		Steps: []resource.TestStep{
 			{
-				Config: config,
+				Config: config(true),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(fqrn, "key", name),
 					resource.TestCheckResourceAttr(fqrn, "package_type", "cargo"),
 					resource.TestCheckResourceAttr(fqrn, "repo_layout_ref", "simple-default"),
-					resource.TestCheckResourceAttr(fqrn, "url", "http://tempurl.org"),
-					resource.TestCheckResourceAttr(fqrn, "git_registry_url", "http://tempurl.org"),
+					resource.TestCheckResourceAttr(fqrn, "url", "https://index.crates.io/"),
+					resource.TestCheckResourceAttr(fqrn, "git_registry_url", "https://index.crates.io/"),
 					resource.TestCheckResourceAttr(fqrn, "anonymous_access", "true"),
 					resource.TestCheckResourceAttr(fqrn, "enable_sparse_index", "true"),
+					resource.TestCheckResourceAttr(fqrn, "curated", "true"),
+					resource.TestCheckResourceAttr(fqrn, "pass_through", "true"),
+				),
+			},
+			{
+				Config: config(false),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(fqrn, "curated", "false"),
+					resource.TestCheckResourceAttr(fqrn, "pass_through", "false"),
 				),
 			},
 		},
